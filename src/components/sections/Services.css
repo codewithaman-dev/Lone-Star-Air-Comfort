@@ -1,0 +1,86 @@
+.services-section {
+  background-color: var(--color-surface-50);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-teal-500);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    opacity var(--duration-hero) var(--ease-out-smooth) var(--reveal-delay, 0ms),
+    transform var(--duration-hero) var(--ease-out-smooth) var(--reveal-delay, 0ms),
+    box-shadow var(--duration-base) var(--ease-out-smooth) 0ms,
+    border-color var(--duration-base) ease 0ms;
+}
+
+.service-card:hover,
+.js-reveal .service-card.is-visible:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+  border-top-color: var(--color-teal-500);
+  transition-duration: var(--duration-base);
+  transition-delay: 0ms;
+}
+
+.service-card__icon-wrap {
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background-color: var(--color-teal-50);
+  color: var(--color-navy-800);
+  border: 1px solid var(--color-teal-100);
+  margin-bottom: 1.35rem;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.service-card:hover .service-card__icon-wrap {
+  background-color: var(--color-navy-800);
+  color: var(--color-white);
+  border-color: var(--color-navy-800);
+}
+
+.service-card__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-navy-800);
+  margin-bottom: 0.75rem;
+}
+
+.service-card__description {
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}

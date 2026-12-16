@@ -1,0 +1,110 @@
+.faq-section {
+  background-color: var(--color-white);
+}
+
+.faq-list {
+  max-width: 780px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition:
+    opacity var(--duration-hero) var(--ease-out-smooth) var(--reveal-delay, 0ms),
+    transform var(--duration-hero) var(--ease-out-smooth) var(--reveal-delay, 0ms),
+    border-color var(--duration-fast) ease 0ms,
+    box-shadow var(--duration-fast) ease 0ms;
+}
+
+.faq-item--open {
+  border-color: var(--color-teal-500);
+  box-shadow: var(--shadow-md);
+}
+
+.faq-item__heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.faq-item__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-navy-800);
+  background-color: transparent;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.faq-item__trigger:hover {
+  background-color: var(--color-surface-50);
+}
+
+.faq-item--open .faq-item__trigger {
+  color: var(--color-navy-900);
+  background-color: var(--color-teal-50);
+}
+
+.faq-item__question {
+  line-height: 1.35;
+}
+
+.faq-item__chevron {
+  flex-shrink: 0;
+  color: var(--color-teal-600);
+  transition: transform var(--duration-base) var(--ease-out-smooth);
+}
+
+.faq-item--open .faq-item__chevron {
+  transform: rotate(180deg);
+}
+
+/* Smooth layout-shift-free grid row expand/collapse */
+.faq-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-base) var(--ease-out-smooth),
+    visibility 0ms linear var(--duration-base);
+}
+
+.faq-item--open .faq-item__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--duration-base) var(--ease-out-smooth),
+    visibility 0ms linear 0ms;
+}
+
+.faq-item__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.faq-item--open .faq-item__panel-inner {
+  opacity: 1;
+}
+
+.faq-item__answer {
+  padding: 1rem 1.4rem 1.35rem;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-surface-100);
+}

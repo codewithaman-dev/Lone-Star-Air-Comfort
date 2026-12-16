@@ -1,0 +1,89 @@
+.areas-section {
+  background-color: var(--color-surface-50);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.areas-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 560px) {
+  .areas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .areas-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+.area-tile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 1.4rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    opacity var(--duration-hero) var(--ease-out-smooth) var(--reveal-delay, 0ms),
+    transform var(--duration-hero) var(--ease-out-smooth) var(--reveal-delay, 0ms),
+    border-color var(--duration-fast) ease 0ms,
+    box-shadow var(--duration-base) var(--ease-out-smooth) 0ms;
+}
+
+.area-tile:hover,
+.js-reveal .area-tile.is-visible:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-teal-500);
+  box-shadow: var(--shadow-md);
+  transition-duration: var(--duration-base);
+  transition-delay: 0ms;
+}
+
+.area-tile__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--color-teal-50);
+  color: var(--color-teal-600);
+  border: 1px solid var(--color-teal-100);
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.area-tile:hover .area-tile__icon {
+  background-color: var(--color-navy-800);
+  color: var(--color-white);
+  border-color: var(--color-navy-800);
+}
+
+.area-tile__content {
+  min-width: 0;
+}
+
+.area-tile__name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-navy-800);
+  line-height: 1.25;
+}
+
+.area-tile__meta {
+  margin-top: 0.2rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
