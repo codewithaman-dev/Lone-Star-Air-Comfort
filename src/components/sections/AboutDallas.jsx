@@ -1,7 +1,6 @@
 import { CheckCircle2, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../../data/siteConfig';
 import { useInView } from '../../hooks/useInView';
-import aboutPhoto from '../../assets/about-hvac-dallas.webp';
 import Button from '../ui/Button';
 import './AboutDallas.css';
 
@@ -23,10 +22,12 @@ export default function AboutDallas() {
         >
           <div className="about-dallas__image-frame">
             <img
-              src={aboutPhoto}
+              src="/images/about-hvac-dallas.webp"
+              srcSet="/images/about-hvac-dallas-480.webp 480w, /images/about-hvac-dallas.webp 640w"
+              sizes="(min-width: 900px) 540px, calc(100vw - 40px)"
               alt={about.imageAlt}
-              width={800}
-              height={600}
+              width={640}
+              height={480}
               className="about-dallas__image"
               loading="lazy"
               decoding="async"
