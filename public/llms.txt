@@ -1,0 +1,22 @@
+# Lone Star Air Comfort
+
+> Residential heating and cooling (HVAC) service in Dallas, TX, providing same-day AC repair, furnace installation, and duct cleaning for Dallas homeowners.
+
+## Services
+- [AC Repair](#services): Fast residential AC troubleshooting and cooling repair in Dallas, TX.
+- [Furnace Installation](#services): Dependable residential furnace installation for North Texas winters.
+- [Duct Cleaning](#services): Air duct dust and debris removal for cleaner indoor airflow.
+
+## Service Areas in Dallas, TX
+- [Uptown](#areas)
+- [Oak Lawn](#areas)
+- [Lakewood](#areas)
+- [Deep Ellum](#areas)
+- [Preston Hollow](#areas)
+- [Bishop Arts District](#areas)
+
+## Contact & Quotes
+- Phone: (555) 010-6630
+- Location: Dallas, TX
+- [Request a Free HVAC Quote](#quote)
+- [Frequently Asked Questions](#faq)

@@ -1,3 +1,4 @@
+import { startTransition, useEffect, useState } from 'react';
 import Header from './components/layout/Header';
 import Hero from './components/sections/Hero';
 import AboutDallas from './components/sections/AboutDallas';
@@ -11,19 +12,44 @@ import Footer from './components/layout/Footer';
 import './App.css';
 
 export default function App() {
+  const [renderBelowFold, setRenderBelowFold] = useState(false);
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      startTransition(() => {
+        setRenderBelowFold(true);
+      });
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
   return (
     <div className="app-shell">
       <Header />
 
       <main>
         <Hero />
-        <AboutDallas />
-        <Services />
-        <HowItWorks />
-        <WhyChooseUs />
-        <AreasWeServe />
-        <FaqSection />
-        <QuoteSection />
+        {renderBelowFold ? (
+          <>
+            <AboutDallas />
+            <Services />
+            <HowItWorks />
+            <WhyChooseUs />
+            <AreasWeServe />
+            <FaqSection />
+            <QuoteSection />
+          </>
+        ) : (
+          <div aria-hidden="true">
+            <div id="about" style={{ minHeight: '500px' }} />
+            <div id="services" style={{ minHeight: '460px' }} />
+            <div id="how-it-works" style={{ minHeight: '420px' }} />
+            <div id="why-choose-us" style={{ minHeight: '420px' }} />
+            <div id="areas" style={{ minHeight: '420px' }} />
+            <div id="faq" style={{ minHeight: '420px' }} />
+            <div id="quote" style={{ minHeight: '520px' }} />
+          </div>
+        )}
       </main>
 
       <Footer />
